@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en-IN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogiMate India — Freight, Truck Booking & Logistics Network</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <meta name="description"
+    content="LogiMate India connects truck drivers, transporters and shippers across India — Mumbai, Delhi NCR, Bengaluru, Chennai, Hyderabad, Pune, Kolkata, Ahmedabad, Surat. Pricing shown in INR (indicative)." />
+  <meta name="author" content="LogiMate India" />
+
+  <meta property="og:title" content="LogiMate India — Freight, Truck Booking & Logistics Network" />
+  <meta property="og:description"
+    content="Book full/part truckloads, compare rates, and reduce empty miles across major cities: Mumbai, Delhi, Bengaluru, Chennai, Hyderabad, Pune, Kolkata, Ahmedabad, Surat." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://via.placeholder.com/1200x630.png?text=LogiMate+India+Logistics" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@TruckShareIN" />
+  <meta name="twitter:image" content="https://via.placeholder.com/1200x630.png?text=TruckShare+India+Logistics" />
+
+  <!-- Early theme initializer: runs before framework mounts -->
+  <script>
+    (function () {
+      const KEY = 'theme';
+      try {
+        const saved = localStorage.getItem(KEY);
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const initial = saved || (prefersDark ? 'dark' : 'light');
+        if (initial === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.body.classList.add('dark');
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+          document.body.classList.remove('dark');
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) { }
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #2563eb;
+    }
+
+    html.dark,
+    body.dark,
+    :root[data-theme='dark'] {
+      --bg: #0b1220;
+      --text: #e6eef8;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+    }
+
+    /* Stronger rule to override framework classes if needed */
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background-color: var(--bg) !important;
+      color: var(--text) !important;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    html.dark,
+    body.dark,
+    :root[data-theme='dark'] {
+      background-color: var(--bg) !important;
+      color: var(--text) !important;
+    }
+
+    /* Top-left toggle button */
+    #theme-toggle {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      font-weight: 600;
+      font-size: 14px;
+      backdrop-filter: blur(6px);
+    }
+
+    html.dark #theme-toggle,
+    body.dark #theme-toggle,
+    :root[data-theme='dark'] #theme-toggle {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text);
+    }
+
+    #theme-toggle:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    #theme-toggle .label {
+      display: none;
+    }
+
+    @media (min-width: 520px) {
+      #theme-toggle .label {
+        display: inline-block;
+      }
+    }
+
+    /* Example root content style to show theme change */
+    #root {
+      min-height: 100vh;
+      padding: 48px;
+    }
+
+    /* Simple sample card for demo (INR & India cities) */
+    .demo-card {
+      max-width: 720px;
+      margin: 24px auto;
+      padding: 16px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.04);
+    }
+
+    html.dark .demo-card {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .demo-list {
+      margin: 8px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .demo-list li {
+      margin: 8px 0;
+    }
+
+    /* Truck card styles */
+    .listings {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .truck-card {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      background: rgba(0, 0, 0, 0.04);
+    }
+
+    html.dark .truck-card {
+      border-color: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .truck-card h3 {
+      margin: 0 0 4px 0;
+      font-size: 1.05rem;
+    }
+
+    .truck-meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .truck-availability {
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .truck-price {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .truck-cta {
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .truck-badge {
+      background: transparent;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      color: var(--muted);
+      border: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    html.dark .truck-badge {
+      border-color: rgba(255, 255, 255, 0.06);
+    }
+
+    @media (max-width:720px) {
+      .truck-card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .truck-badge {
+        align-self: flex-end;
+        margin-top: 8px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+</head>
+
+<body>
+  <!-- Theme toggle button -->
+  <button id="theme-toggle" aria-pressed="false" aria-label="Toggle color theme" title="Toggle color theme">
+    <span id="theme-icon">🌙</span>
+    <span class="label" id="theme-label">Dark</span>
+  </button>
+
+  <div id="root">
+    <noscript>
+      <div class="demo-card">
+        <h2>TruckShare India — Freight & Truck Booking (Demo)</h2>
+        <p>We connect drivers, transporters, and shippers across India's major logistics corridors.</p>
+        <ul class="demo-list">
+          <li><strong>Popular cities & hubs:</strong> Mumbai, Maharashtra (Nhava Sheva/JNPT); Delhi (New Delhi);
+            Bengaluru, Karnataka; Chennai, Tamil Nadu; Hyderabad, Telangana; Pune, Maharashtra; Kolkata, West Bengal;
+            Ahmedabad, Gujarat; Surat, Gujarat.</li>
+          <li><strong>Common vehicle types:</strong> 19–22 ft Container / 32 ft LPT / 10–16 ton Open Body / Tipper /
+            Reefer (temperature-controlled)</li>
+          <li><strong>Services:</strong> Full Truckload (FTL), Less-than-Truckload (LTL), Reverse/Backhaul matching,
+            Real-time tracking & OTP-based deliveries.</li>
+        </ul>
+
+        <h3>Sample routes (indicative fares in INR)</h3>
+        <ul class="demo-list">
+          <li><strong>Mumbai → Delhi (approx. 1,400 km)</strong>: FTL (20ft) — Approx. ₹45,000 – ₹85,000</li>
+          <li><strong>Bengaluru → Chennai (approx. 350 km)</strong>: FTL/LTL — Approx. ₹6,000 – ₹18,000</li>
+          <li><strong>Hyderabad → Pune (approx. 560 km)</strong>: FTL — Approx. ₹9,000 – ₹30,000</li>
+          <li><strong>Ahmedabad → Surat (approx. 260 km)</strong>: LTL/FTL — Approx. ₹5,000 – ₹12,000</li>
+          <li><strong>Kolkata → Guwahati (approx. 1,000 km)</strong>: FTL — Approx. ₹22,000 – ₹48,000</li>
+          <li><strong>Surat → Mumbai (approx. 280 km)</strong>: LTL/FTL — Approx. ₹5,000 – ₹12,000</li>
+        </ul>
+
+        <p><small>Notes: Prices shown are indicative and range-based (INR). Final rates depend on vehicle type,
+            weight/volume, tolls, fuel surcharge, GST, and lane-specific demand. Use the app for precise quotes, lead
+            times, and availability.</small></p>
+      </div>
+    </noscript>
+    <!-- Example truck listing (static fallback / demo) -->
+    <div class="listings" aria-live="polite">
+      <!-- Listing 1 -->
+      <article class="truck-card" aria-label="Flatbed truck Chennai to New Delhi">
+        <div>
+          <h3>Flatbed Truck</h3>
+          <div class="truck-meta"><strong>Driver:</strong> Santosh Sharma</div>
+          <div class="truck-meta">📍 Chennai, Tamil Nadu → New Delhi, Delhi</div>
+          <div class="truck-meta">📅 Departure: 15 Dec 2025</div>
+          <div class="truck-availability">📦 Available: 10,000 kg</div>
+          <div class="truck-price">₹21,500</div>
+          <button class="truck-cta">View Details &amp; Book</button>
+        </div>
+        <div>
+          <div class="truck-badge">Capacity: 22,000 kg</div>
+        </div>
+      </article>
+
+      <!-- Listing 2 -->
+      <article class="truck-card" aria-label="Container truck Mumbai to Pune">
+        <div>
+          <h3>20 ft Container</h3>
+          <div class="truck-meta"><strong>Driver:</strong> Priya Menon</div>
+          <div class="truck-meta">📍 Mumbai, Maharashtra → Pune, Maharashtra</div>
+          <div class="truck-meta">📅 Departure: 19 Dec 2025</div>
+          <div class="truck-availability">📦 Available: 8,000 kg</div>
+          <div class="truck-price">₹12,800</div>
+          <button class="truck-cta">View Details &amp; Book</button>
+        </div>
+        <div>
+          <div class="truck-badge">Capacity: 12,000 kg</div>
+        </div>
+      </article>
+
+      <!-- Listing 3 -->
+      <article class="truck-card" aria-label="Reefer truck Ahmedabad to Surat">
+        <div>
+          <h3>Reefer (Temperature-Controlled)</h3>
+          <div class="truck-meta"><strong>Driver:</strong> Arjun Patel</div>
+          <div class="truck-meta">📍 Ahmedabad, Gujarat → Surat, Gujarat</div>
+          <div class="truck-meta">📅 Departure: 17 Dec 2025</div>
+          <div class="truck-availability">📦 Available: 4,500 kg</div>
+          <div class="truck-price">₹6,750</div>
+          <button class="truck-cta">View Details &amp; Book</button>
+        </div>
+        <div>
+          <div class="truck-badge">Capacity: 8,000 kg</div>
+        </div>
+      </article>
+    </div>
+  </div>
+  </div>
+
+  <div id="google_translate_element" style="display:none"></div>
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: 'hi,en', autoDisplay: false }, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript"
+    src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <script type="module" src="/src/main.tsx"></script>
+
+  <!-- Inline script to initialize and handle theme toggle -->
+  <script>
+    (function () {
+      const KEY = 'theme';
+      const toggle = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-icon');
+      const label = document.getElementById('theme-label');
+
+      function applyThemeToDom(theme) {
+        const isDark = theme === 'dark';
+        try {
+          document.documentElement.classList.toggle('dark', isDark);
+          document.body.classList.toggle('dark', isDark);
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) { }
+      }
+
+      function setTheme(theme) {
+        if (!theme) theme = 'light';
+        applyThemeToDom(theme);
+        if (toggle) toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+        if (icon) icon.textContent = theme === 'dark' ? '🌙' : '☀️';
+        if (label) label.textContent = theme === 'dark' ? 'Dark' : 'Light';
+        try { localStorage.setItem(KEY, theme); } catch (e) { }
+      }
+
+      let saved;
+      try { saved = localStorage.getItem(KEY); } catch (e) { saved = null; }
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const initial = saved || (prefersDark ? 'dark' : 'light');
+      setTheme(initial);
+
+      if (!toggle) return;
+
+      toggle.addEventListener('click', () => {
+        const current = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        setTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      toggle.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggle.click();
+        }
+      });
+
+      // Reapply if a framework overwrites classes (observes attribute changes)
+      const observer = new MutationObserver(() => {
+        const stored = (function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } })();
+        if (stored) applyThemeToDom(stored);
+      });
+      observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    })();
+  </script>
+</body>
+
+</html>
